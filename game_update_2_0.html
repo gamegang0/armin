@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#090d1d">
+<title>بازی در حال آپدیت است | نسخه 2.0</title>
+<style>
+:root{--bg:#090d1d;--panel:#111a35;--cyan:#67e8ff;--purple:#9a7cff;--text:#f4f6ff;--muted:#aab5d6}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Tahoma,"Segoe UI",sans-serif;color:var(--text);background:var(--bg)}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% -12%,#29366f 0%,#151d40 34%,#090d1d 72%)}
+body:before,body:after{content:"";position:fixed;width:300px;height:300px;border-radius:50%;filter:blur(95px);opacity:.2;pointer-events:none;animation:float 10s ease-in-out infinite alternate}
+body:before{background:#5277ff;top:10%;left:-150px}
+body:after{background:#a34cff;right:-150px;bottom:0;animation-delay:-4s}
+@keyframes float{to{transform:translate(55px,-35px) scale(1.15)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #64efc366}50%{box-shadow:0 0 0 9px #64efc300}}
+@keyframes scan{0%{transform:translateX(120%)}100%{transform:translateX(-120%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.wrap{width:min(900px,calc(100% - 28px));margin:auto;padding:25px 0 42px;position:relative;z-index:1}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:14px}
+.logo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),#8c72ff);color:#090d1d;font-size:21px;box-shadow:0 0 26px #6d83ff66}
+.version{font-size:12px;color:#d6dcff;border:1px solid #9ba9ff55;background:#ffffff0a;padding:8px 12px;border-radius:30px;white-space:nowrap}
+.hero{position:relative;overflow:hidden;padding:clamp(23px,5vw,45px);border:1px solid #aab7ff35;border-radius:27px;background:linear-gradient(145deg,#1a2853e8,#111831ed 58%,#211944e8);box-shadow:0 22px 75px #0008,inset 0 1px #ffffff20;animation:rise .7s both}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 34%,#ffffff0b 50%,transparent 66%);transform:translateX(120%);animation:scan 7s ease-in-out infinite}
+.hero-content{position:relative;z-index:1}
+.kicker{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--cyan)}
+h1{font-size:clamp(29px,7vw,55px);line-height:1.4;margin:12px 0 5px;font-weight:900;text-shadow:0 0 30px #8d7cff50}
+.lead{font-size:14px;line-height:2;color:#bec8e9;margin:0 0 23px}
+.status{display:flex;align-items:center;gap:10px;font-size:13px;color:#e2e8ff}
+.dot{width:9px;height:9px;border-radius:50%;background:#64efc3;animation:pulse 1.5s infinite}
+.progress-area{margin-top:21px;padding:16px;border:1px solid #a4b4ff28;border-radius:18px;background:#080e20a8}
+.progress-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:#cad4f1;margin-bottom:12px}
+.percent{font-weight:900;color:var(--cyan);font-variant-numeric:tabular-nums}
+.track{height:10px;border-radius:20px;background:#ffffff12;overflow:hidden;position:relative}
+.bar{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#55dfff,#8877ff);box-shadow:0 0 18px #6d90ff99;transition:width .35s ease}
+.progress-note{font-size:11px;color:#8795bb;margin:10px 0 0;line-height:1.8}
+.section-title{display:flex;align-items:center;gap:10px;margin:25px 3px 13px;font-size:16px;font-weight:800}
+.section-title:before{content:"";width:4px;height:19px;border-radius:5px;background:linear-gradient(var(--cyan),var(--purple))}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item{display:flex;align-items:flex-start;gap:11px;min-height:70px;padding:13px;border:1px solid #a5b2ff24;border-radius:17px;background:linear-gradient(145deg,#ffffff0d,#ffffff05);animation:rise .55s both}
+.item:nth-child(2n){animation-delay:.08s}
+.ico{flex:0 0 34px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#7f8cff20;color:#a9c6ff;font-size:17px}
+.item b{display:block;font-size:12px;margin:2px 0 5px;color:#f2f5ff}
+.item small{display:block;font-size:10px;line-height:1.8;color:#9eacd0}
+.footer{margin-top:19px;text-align:center;color:#7887ad;font-size:10px;line-height:2}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.wrap{padding-top:17px}.hero{border-radius:22px}.item{min-height:62px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <div class="brand"><div class="logo">✦</div><span>دنیای بازی</span></div>
+  <div class="version">UPDATE 2.0</div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="kicker">A NEW UPDATE IS ARRIVING</div>
+    <h1>بازی در حال آپدیت است</h1>
+    <p class="lead">محتوای تازه، شخصیت‌های جدید و تجربه‌ای هیجان‌انگیزتر در راه است.</p>
+    <div class="status"><span class="dot"></span><span id="statusText">در حال آماده‌سازی آپدیت جدید...</span></div>
+    <div class="progress-area">
+      <div class="progress-head"><span>وضعیت آماده‌سازی</span><span class="percent" id="percent">۰٪</span></div>
+      <div class="track"><div class="bar" id="bar"></div></div>
+      <p class="progress-note" id="progressNote">در حال بررسی محتوای نسخه جدید</p>
+    </div>
+  </div>
+</section>
+
+<h2 class="section-title">جزئیات آپدیت جدید</h2>
+<section class="grid">
+  <article class="item"><div class="ico">👥</div><div><b>شخصیت‌های تازه</b><small>اضافه شدن رضا، حسام و یک شخصیت دختر جدید</small></div></article>
+  <article class="item"><div class="ico">🎤</div><div><b>خجسته؛ خواننده خیابانی</b><small>شخصیت جدید با موهای سفید و اجرای زنده در خیابان</small></div></article>
+  <article class="item"><div class="ico">🎶</div><div><b>کنسرت خیابانی</b><small>امکان ورود به کنسرت خجسته و تماشای اجرای او</small></div></article>
+  <article class="item"><div class="ico">💃</div><div><b>رقص گروهی</b><small>حرکات هماهنگ و انیمیشن‌های متنوع برای شخصیت‌ها</small></div></article>
+  <article class="item"><div class="ico">🏠</div><div><b>خانه افغان‌ها</b><small>فضای داخلی خانه با جزئیات و تعاملات تازه</small></div></article>
+  <article class="item"><div class="ico">🫓</div><div><b>تعامل خوردن نان خشک</b><small>اضافه شدن امکان نشستن و خوردن نان خشک</small></div></article>
+  <article class="item"><div class="ico">🕺</div><div><b>انیمیشن‌های طبیعی‌تر</b><small>بهبود حرکت بدن، رقص و اجرای شخصیت‌ها</small></div></article>
+  <article class="item"><div class="ico">🛠️</div><div><b>رفع باگ محیط</b><small>بهبود برخورد با پله‌ها، ساختمان‌ها و اجسام</small></div></article>
+  <article class="item"><div class="ico">🚶</div><div><b>حرکت بهتر در ساختمان‌ها</b><small>بهبود عبور و حرکت شخصیت‌ها در محیط بازی</small></div></article>
+  <article class="item"><div class="ico">⚡</div><div><b>بهبود عملکرد</b><small>حرکت روان‌تر و تجربه بهتر هنگام بازی</small></div></article>
+</section>
+<footer class="footer">نسخه 2.0 · صفحه نمایش وضعیت آپدیت<br>این صفحه نمایشی است و به‌تنهایی فایل‌های بازی را تغییر یا دانلود نمی‌کند.</footer>
+</main>
+<script>
+(function(){
+  const bar=document.getElementById('bar');
+  const percent=document.getElementById('percent');
+  const note=document.getElementById('progressNote');
+  const status=document.getElementById('statusText');
+  const digits=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+  const stages=[
+    [0,'در حال بررسی محتوای نسخه جدید','در حال آماده‌سازی آپدیت جدید...'],
+    [24,'در حال آماده‌سازی فایل‌های تازه','محتوای جدید در حال بارگذاری نمایشی است'],
+    [52,'در حال هماهنگ‌سازی تغییرات بازی','در حال بررسی جزئیات نسخه 2.0'],
+    [78,'در حال نهایی‌سازی آپدیت','تقریباً آماده نمایش نسخه جدید'],
+    [100,'نمایش آپدیت تکمیل شد','اطلاعات آپدیت با موفقیت نمایش داده شد']
+  ];
+  let p=0,stage=0;
+  function tick(){
+    p=Math.min(100,p+1);
+    while(stage<stages.length-1 && p>=stages[stage+1][0]) stage++;
+    bar.style.width=p+'%';
+    percent.textContent=digits(p)+'٪';
+    note.textContent=stages[stage][1];
+    status.textContent=stages[stage][2];
+    if(p<100) setTimeout(tick,95);
+    else status.textContent='جزئیات نسخه جدید آماده مشاهده است';
+  }
+  setTimeout(tick,450);
+})();
+</script>
+</body>
+</html>
